@@ -101,7 +101,7 @@ jobs:
           EXPECTED_SOURCE_SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
           latest_run() {
             gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?branch=main&status=success&per_page=50" \
-              --jq --arg sha "$EXPECTED_SOURCE_SHA" '.workflow_runs[] | select(.head_sha == $sha) | .id' | head -n1
+              --jq ".workflow_runs[] | select(.head_sha == \"$EXPECTED_SOURCE_SHA\") | .id" | head -n1
           }
           download_artifact() {
             RUN_ID="$1"; NAME="$2"; DEST="$3"
