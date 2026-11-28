@@ -98,13 +98,10 @@ jobs:
         if: steps.mode.outputs.start == 'true'
         run: |
           set -euo pipefail
-          latest_run() {
-            gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?branch=main&status=success&per_page=20" --jq '.workflow_runs[0].id'
-          }
           EXPECTED_SOURCE_SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
           latest_run() {
             gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?branch=main&status=success&per_page=50" \
-              --jq ".workflow_runs[] | select(.head_sha==\\"$EXPECTED_SOURCE_SHA\\") | .id" | head -n1
+              --jq --arg sha "$EXPECTED_SOURCE_SHA" '.workflow_runs[] | select(.head_sha == $sha) | .id' | head -n1
           }
           download_artifact() {
             RUN_ID="$1"; NAME="$2"; DEST="$3"
@@ -120,8 +117,6 @@ jobs:
           test -n "$PREFLIGHT_RUN"
           test -n "$CORPUS_RUN"
           echo "Preflight $PREFLIGHT_RUN e corpus $CORPUS_RUN vinculados a $EXPECTED_SOURCE_SHA"
-          test -n "$PREFLIGHT_RUN"
-          test -n "$CORPUS_RUN"
           download_artifact "$PREFLIGHT_RUN" "apolo-zenith-30d-preflight" "artifacts/preflight"
           test -s artifacts/preflight/reports/preflight-validation.json
           mkdir -p artifacts/corpus
