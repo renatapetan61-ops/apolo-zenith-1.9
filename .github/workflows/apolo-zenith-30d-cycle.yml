@@ -118,7 +118,7 @@ jobs:
           test -n "$CORPUS_RUN"
           echo "Preflight $PREFLIGHT_RUN e corpus $CORPUS_RUN vinculados a $EXPECTED_SOURCE_SHA"
           download_artifact "$PREFLIGHT_RUN" "apolo-zenith-30d-preflight" "artifacts/preflight"
-          test -s artifacts/preflight/reports/preflight-validation.json
+          test -s artifacts/preflight/preflight-validation.json
           mkdir -p artifacts/corpus
           gh release download "apolo-zenith-corpus-30000-$CORPUS_RUN" --pattern corpus.tar.gz --pattern corpus-audit.json --pattern cpu-1000-step-benchmark.json --dir artifacts/corpus
           test -s artifacts/corpus/corpus-audit.json
@@ -133,7 +133,7 @@ jobs:
           print("Benchmark CPU aprovado:", report["elapsed_seconds"], "s;", report["evaluation_count"], "avaliações")
           PY
           tar -xzf artifacts/corpus/corpus.tar.gz
-          echo "PREFLIGHT_REPORT=artifacts/preflight/reports/preflight-validation.json" >> "$GITHUB_ENV"
+          echo "PREFLIGHT_REPORT=artifacts/preflight/preflight-validation.json" >> "$GITHUB_ENV"
           echo "CORPUS_AUDIT=artifacts/corpus/corpus-audit.json" >> "$GITHUB_ENV"
       - name: Baixar checkpoint textual de referência preservado
         if: steps.mode.outputs.start == 'true'
