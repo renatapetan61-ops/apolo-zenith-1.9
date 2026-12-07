@@ -228,8 +228,17 @@ jobs:
           set -euo pipefail
           RELEASE_TAG=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["release_tag"])')
           mkdir -p artifacts/corpus
-          gh release download "$RELEASE_TAG" --pattern corpus.tar.gz --dir artifacts/corpus
-          tar -xzf artifacts/corpus/corpus.tar.gz
+          # A etapa de pré-requisitos já baixa e extrai este mesmo arquivo.
+          # Em cache frio, não tentar baixar novamente sobre o arquivo existente.
+          if [ ! -s artifacts/corpus/corpus.tar.gz ]; then
+            gh release download "$RELEASE_TAG" --pattern corpus.tar.gz --dir artifacts/corpus
+          fi
+          test -s artifacts/corpus/corpus.tar.gz
+          # Reutilizar a extração anterior; extrair apenas se o manifesto ainda não existir.
+          if [ ! -s datasets_storage/manifest.json ]; then
+            tar -xzf artifacts/corpus/corpus.tar.gz
+          fi
+          test -s datasets_storage/manifest.json
       - name: Confirmar que o cache contém exatamente o corpus vinculado ao ciclo
         if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
         run: |
