@@ -85,7 +85,7 @@ def test_ciclo_so_completa_depois_dos_20_dias(tmp_path):
     state = tmp_path / "state.json"
     start = datetime(2026, 11, 18, tzinfo=timezone.utc)
     iniciar(state, preflight, audit, manifest, checkpoint, start)
-    before = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=29, hours=23))
+    before = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=19, hours=23))
     assert before["status"] == "running"
     after = atualizar_relogio(before, start + timedelta(days=20))
     assert after["status"] == "completed"
@@ -200,6 +200,8 @@ def test_migracao_para_20_dias_preserva_progresso_e_checkpoint(tmp_path):
     state = tmp_path / "state.json"
     start = datetime(2026, 12, 6, 20, 39, 14, tzinfo=timezone.utc)
     original = iniciar(state, preflight, audit, manifest, checkpoint, start)
+    original["duration_days"] = 30
+    original["ends_at"] = (start + timedelta(days=30)).isoformat()
     original["last_step"] = 13500
     original["completed_sessions"] = 1
     original["checkpoint_sha256"] = "checkpoint-preservado"
