@@ -1,6 +1,10 @@
 name: APOLO ZENITH 1.9 — ciclo incremental de treinamento de 20 dias
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/apolo-zenith-30d-cycle.yml"
   schedule:
     - cron: "17 */6 * * *"
   workflow_run:
@@ -31,7 +35,7 @@ jobs:
     timeout-minutes: 330
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      CYCLE_COMMAND: ${{ github.event_name == 'schedule' && 'continue' || github.event_name == 'workflow_run' && 'status' || inputs.command || 'status' }}
+      CYCLE_COMMAND: ${{ (github.event_name == 'schedule' || github.event_name == 'push') && 'continue' || github.event_name == 'workflow_run' && 'status' || inputs.command || 'status' }}
       PYTHONUNBUFFERED: "1"
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
