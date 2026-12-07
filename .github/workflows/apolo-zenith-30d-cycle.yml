@@ -366,6 +366,44 @@ jobs:
         if: success() && steps.mode.outputs.skip != 'true' && steps.publish-state.outputs.tag != '' && steps.old-state.outputs.tag != '' && steps.old-state.outputs.tag != steps.publish-state.outputs.tag
         run: |
           gh release delete "${{ steps.old-state.outputs.tag }}" --cleanup-tag --yes
+      - name: Auditoria obrigatória — impedir sucesso com etapa essencial ignorada
+        if: always()
+        env:
+          MODE_OUTCOME: ${{ steps.mode.outcome }}
+          TICK_OUTCOME: ${{ steps.tick.outcome }}
+          PUBLISH_OUTCOME: ${{ steps.publish-state.outcome }}
+          MODE_SKIP: ${{ steps.mode.outputs.skip }}
+          TRAIN: ${{ steps.tick.outputs.train }}
+          FINAL_EVAL: ${{ steps.tick.outputs.final_eval }}
+          CACHE_OUTCOME: ${{ steps.corpus-cache.outcome }}
+          RECOVERY_OUTCOME: ${{ steps.recovery.outcome }}
+          TRAIN_OUTCOME: ${{ steps.recovery.outcome == 'success' && steps.recovery.outcome || '' }}
+          FINAL_EVAL_OUTCOME: ${{ steps.final-eval.outcome }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import os
+          # A auditoria é declarativa: etapas condicionais só são exigidas quando
+          # o estado do ciclo determina que devem executar. Cache hit, ciclo já
+          # iniciado e avaliação ainda não vencida são caminhos válidos.
+          checks = {
+              "modo": os.environ.get("MODE_OUTCOME"),
+              "tick": os.environ.get("TICK_OUTCOME"),
+              "publish": os.environ.get("PUBLISH_OUTCOME"),
+          }
+          if os.environ.get("MODE_SKIP") != "true":
+              for key in ("modo", "tick", "publish"):
+                  if checks[key] != "success":
+                      raise SystemExit(f"AUDITORIA FALHOU: {key} outcome={checks[key]}")
+          if os.environ.get("TRAIN") == "true":
+              for key in ("CACHE_OUTCOME", "RECOVERY_OUTCOME", "TRAIN_OUTCOME"):
+                  if os.environ.get(key) != "success":
+                      raise SystemExit(f"AUDITORIA FALHOU: {key} outcome={os.environ.get(key)}")
+          if os.environ.get("FINAL_EVAL") == "true":
+              if os.environ.get("FINAL_EVAL_OUTCOME") not in ("success", "failure"):
+                  raise SystemExit("AUDITORIA FALHOU: avaliação final não foi tentada")
+          print("Auditoria concluída: nenhuma etapa essencial foi ignorada.")
+          PY
       - name: Publicar avaliação final
         if: success() && steps.tick.outputs.status == 'completed' && hashFiles('reports/language-quality-diagnostic.json') != ''
         uses: actions/upload-artifact@v4
