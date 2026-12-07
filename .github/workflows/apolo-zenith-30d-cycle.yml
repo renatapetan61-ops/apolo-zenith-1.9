@@ -31,7 +31,7 @@ jobs:
     timeout-minutes: 330
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      CYCLE_COMMAND: ${{ github.event_name == 'schedule' && 'continue' || github.event_name == 'workflow_run' && 'start' || inputs.command || 'status' }}
+      CYCLE_COMMAND: ${{ github.event_name == 'schedule' && 'continue' || github.event_name == 'workflow_run' && 'status' || inputs.command || 'status' }}
       PYTHONUNBUFFERED: "1"
       OMP_NUM_THREADS: "2"
       MKL_NUM_THREADS: "2"
