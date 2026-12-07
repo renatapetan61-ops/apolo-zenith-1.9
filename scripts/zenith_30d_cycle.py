@@ -1,4 +1,4 @@
-"""Estado auditável do ciclo incremental de treinamento de 30 dias.
+"""Estado auditável do ciclo incremental de treinamento de 20 dias.
 
 O relógio só começa após preflight e auditoria do corpus aprovados. Cada sessão
 registra o checkpoint e os passos alcançados; uma sessão interrompida não
@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Any
 
 
-DURACAO_DIAS = 30
+DURACAO_DIAS = 20
 DOCUMENTOS_ESPERADOS = 30000
 MIN_DOCUMENTOS_IDIOMA = 15000
 
@@ -263,6 +263,36 @@ def atualizar_relogio(estado: dict[str, Any], now: datetime | None = None) -> di
     return estado
 
 
+
+def ajustar_duracao(state_path: Path, days: int = DURACAO_DIAS,
+                    now: datetime | None = None) -> dict[str, Any]:
+    """Migra o prazo sem alterar checkpoint, passos ou histórico de sessões."""
+    if days <= 0:
+        raise ValueError("a duração precisa ser positiva")
+    estado = carregar_json(state_path)
+    inicio = parse_data(estado["started_at"])
+    novo_fim = inicio + timedelta(days=days)
+    duracao_anterior = int(estado.get("duration_days", 0))
+    fim_anterior = estado.get("ends_at")
+    if duracao_anterior != days or fim_anterior != novo_fim.isoformat():
+        estado["duration_days"] = days
+        estado["ends_at"] = novo_fim.isoformat()
+        instante = (now or agora_utc()).astimezone(timezone.utc)
+        estado.setdefault("events", []).append({
+            "type": "duration_migrated", "at": instante.isoformat(),
+            "previous_duration_days": duracao_anterior, "duration_days": days,
+            "previous_ends_at": fim_anterior, "ends_at": novo_fim.isoformat(),
+            "preserved_last_step": int(estado.get("last_step", 0)),
+            "preserved_completed_sessions": int(estado.get("completed_sessions", 0)),
+            "preserved_checkpoint_sha256": estado.get("checkpoint_sha256"),
+        })
+    instante = (now or agora_utc()).astimezone(timezone.utc)
+    elapsed_days = math.floor(max(0.0, (instante - inicio).total_seconds()) / 86400) + 1
+    estado["day_index"] = min(days, elapsed_days)
+    salvar_json_atomico(state_path, estado)
+    return estado
+
+
 def registrar_sessao(state_path: Path, checkpoint_path: Path, run_id: str,
                      steps: int, evaluation_path: Path | None = None,
                      now: datetime | None = None) -> dict[str, Any]:
@@ -318,7 +348,7 @@ def mudar_status(state_path: Path, comando: str, now: datetime | None = None) ->
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Controle auditável do ciclo de treinamento de 30 dias")
+    parser = argparse.ArgumentParser(description="Controle auditável do ciclo de treinamento de 20 dias")
     sub = parser.add_subparsers(dest="command", required=True)
     p_start = sub.add_parser("start")
     p_start.add_argument("--state", required=True)
@@ -336,6 +366,9 @@ def main() -> None:
     p_record.add_argument("--run-id", required=True)
     p_record.add_argument("--steps", type=int, required=True)
     p_record.add_argument("--evaluation", default=None)
+    p_migrate = sub.add_parser("set-duration")
+    p_migrate.add_argument("--state", required=True)
+    p_migrate.add_argument("--days", type=int, default=DURACAO_DIAS)
     p_status = sub.add_parser("tick")
     p_status.add_argument("--state", required=True)
     p_change = sub.add_parser("pause")
@@ -360,6 +393,8 @@ def main() -> None:
     elif args.command == "record":
         result = registrar_sessao(Path(args.state), Path(args.checkpoint), args.run_id,
                                   args.steps, Path(args.evaluation) if args.evaluation else None)
+    elif args.command == "set-duration":
+        result = ajustar_duracao(Path(args.state), args.days)
     elif args.command == "tick":
         caminho = Path(args.state)
         result = atualizar_relogio(carregar_json(caminho))

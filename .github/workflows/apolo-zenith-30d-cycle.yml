@@ -1,4 +1,4 @@
-name: APOLO ZENITH 1.9 — ciclo incremental de treinamento de 30 dias
+name: APOLO ZENITH 1.9 — ciclo incremental de treinamento de 20 dias
 
 on:
   schedule:
@@ -181,6 +181,10 @@ jobs:
             --checkpoint checkpoints/30d/checkpoints/final \
             --expected-commit "$GITHUB_SHA" \
             --benchmark artifacts/corpus/cpu-1000-step-benchmark.json
+      - name: Migrar prazo persistido para 20 dias sem tocar no checkpoint
+        if: steps.mode.outputs.skip != 'true'
+        run: |
+          python -m scripts.zenith_30d_cycle set-duration --state state/state.json --days 20
       - name: Atualizar relógio e decidir se ainda há treinamento
         if: steps.mode.outputs.skip != 'true'
         id: tick
@@ -228,8 +232,17 @@ jobs:
           set -euo pipefail
           RELEASE_TAG=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["release_tag"])')
           mkdir -p artifacts/corpus
-          gh release download "$RELEASE_TAG" --pattern corpus.tar.gz --dir artifacts/corpus
-          tar -xzf artifacts/corpus/corpus.tar.gz
+          # A etapa de pré-requisitos já baixa e extrai este mesmo arquivo.
+          # Em cache frio, não tentar baixar novamente sobre o arquivo existente.
+          if [ ! -s artifacts/corpus/corpus.tar.gz ]; then
+            gh release download "$RELEASE_TAG" --pattern corpus.tar.gz --dir artifacts/corpus
+          fi
+          test -s artifacts/corpus/corpus.tar.gz
+          # Reutilizar a extração anterior; extrair apenas se o manifesto ainda não existir.
+          if [ ! -s datasets_storage/manifest.json ]; then
+            tar -xzf artifacts/corpus/corpus.tar.gz
+          fi
+          test -s datasets_storage/manifest.json
       - name: Confirmar que o cache contém exatamente o corpus vinculado ao ciclo
         if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
         run: |
@@ -286,7 +299,7 @@ jobs:
             --run-id "$GITHUB_RUN_ID" \
             --steps 1000 \
             --evaluation checkpoints/30d/resumo_treino.json
-      - name: Avaliação independente ao completar os 30 dias
+      - name: Avaliação independente ao completar os 20 dias
         id: final-eval
         if: steps.tick.outputs.final_eval == 'true'
         continue-on-error: true
@@ -340,7 +353,7 @@ jobs:
           set -euo pipefail
           if ! gh release view "$STATE_TAG" >/dev/null 2>&1; then
             gh release create "$STATE_TAG" \
-              --title "APOLO ZENITH 1.9 — estado persistente do ciclo de 30 dias" \
+              --title "APOLO ZENITH 1.9 — estado persistente do ciclo de 20 dias" \
               --notes "Checkpoint e estado serializado do ciclo. Run: $GITHUB_RUN_ID; tentativa: $GITHUB_RUN_ATTEMPT."
           fi
           gh release upload "$STATE_TAG" cycle-state.tar.gz --clobber

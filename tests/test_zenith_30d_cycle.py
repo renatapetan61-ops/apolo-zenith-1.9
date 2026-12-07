@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from scripts.zenith_30d_cycle import iniciar, registrar_sessao, atualizar_relogio, mudar_status, localizar_checkpoint_recuperavel
+from scripts.zenith_30d_cycle import iniciar, registrar_sessao, atualizar_relogio, mudar_status, localizar_checkpoint_recuperavel, ajustar_duracao
 
 
 def _prerequisitos(tmp_path: Path):
@@ -55,7 +55,7 @@ def test_ciclo_so_inicia_com_preflight_corpus_e_checkpoint_validos(tmp_path):
     assert result["status"] == "running"
     assert result["day_index"] == 1
     assert result["last_step"] == 12000
-    assert result["ends_at"] == (now + timedelta(days=30)).isoformat()
+    assert result["ends_at"] == (now + timedelta(days=20)).isoformat()
 
 
 def test_ciclo_nao_inicia_com_auditoria_reprovada(tmp_path):
@@ -80,16 +80,16 @@ def test_sessao_exige_checkpoint_com_passos_maiores(tmp_path):
     assert result["completed_sessions"] == 1
 
 
-def test_ciclo_so_completa_depois_dos_30_dias(tmp_path):
+def test_ciclo_so_completa_depois_dos_20_dias(tmp_path):
     preflight, audit, manifest, checkpoint = _prerequisitos(tmp_path)
     state = tmp_path / "state.json"
     start = datetime(2026, 11, 18, tzinfo=timezone.utc)
     iniciar(state, preflight, audit, manifest, checkpoint, start)
-    before = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=29, hours=23))
+    before = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=19, hours=23))
     assert before["status"] == "running"
-    after = atualizar_relogio(before, start + timedelta(days=30))
+    after = atualizar_relogio(before, start + timedelta(days=20))
     assert after["status"] == "completed"
-    assert after["day_index"] == 30
+    assert after["day_index"] == 20
 
 
 def test_pausar_e_retomar_preserva_deadline(tmp_path):
@@ -101,7 +101,7 @@ def test_pausar_e_retomar_preserva_deadline(tmp_path):
     assert paused["status"] == "paused"
     resumed = mudar_status(state, "resume", start + timedelta(hours=2))
     assert resumed["status"] == "running"
-    assert resumed["ends_at"] == (start + timedelta(days=30)).isoformat()
+    assert resumed["ends_at"] == (start + timedelta(days=20)).isoformat()
 
 
 def test_sessao_parcial_nao_avanca_estado(tmp_path):
@@ -119,13 +119,13 @@ def test_sessao_parcial_nao_avanca_estado(tmp_path):
     assert saved["completed_sessions"] == 0
 
 
-def test_ciclo_pausado_tambem_expira_ao_completar_30_dias(tmp_path):
+def test_ciclo_pausado_tambem_expira_ao_completar_20_dias(tmp_path):
     preflight, audit, manifest, checkpoint = _prerequisitos(tmp_path)
     state = tmp_path / "state.json"
     start = datetime(2026, 11, 18, tzinfo=timezone.utc)
     iniciar(state, preflight, audit, manifest, checkpoint, start)
     mudar_status(state, "pause", start + timedelta(hours=1))
-    result = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=30))
+    result = atualizar_relogio(json.loads(state.read_text()), start + timedelta(days=20))
     assert result["status"] == "completed"
 
 
@@ -193,3 +193,26 @@ def test_recuperacao_escolhe_checkpoint_completo_mais_recente(tmp_path):
     selected, meta = localizar_checkpoint_recuperavel(root)
     assert selected.name == "step_000075"
     assert meta["step"] == 75
+
+
+def test_migracao_para_20_dias_preserva_progresso_e_checkpoint(tmp_path):
+    preflight, audit, manifest, checkpoint = _prerequisitos(tmp_path)
+    state = tmp_path / "state.json"
+    start = datetime(2026, 12, 6, 20, 39, 14, tzinfo=timezone.utc)
+    original = iniciar(state, preflight, audit, manifest, checkpoint, start)
+    original["duration_days"] = 30
+    original["ends_at"] = (start + timedelta(days=30)).isoformat()
+    original["last_step"] = 13500
+    original["completed_sessions"] = 1
+    original["checkpoint_sha256"] = "checkpoint-preservado"
+    original["events"].append({"type": "training_session", "step_after": 13500})
+    state.write_text(json.dumps(original), encoding="utf-8")
+    migrated = ajustar_duracao(state, 20, start + timedelta(hours=12))
+    assert migrated["duration_days"] == 20
+    assert migrated["ends_at"] == (start + timedelta(days=20)).isoformat()
+    assert migrated["day_index"] == 1
+    assert migrated["last_step"] == 13500
+    assert migrated["completed_sessions"] == 1
+    assert migrated["checkpoint_sha256"] == "checkpoint-preservado"
+    assert migrated["events"][-1]["type"] == "duration_migrated"
+    assert migrated["events"][-2]["type"] == "training_session"
