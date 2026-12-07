@@ -248,6 +248,7 @@ jobs:
           fi
           test -s datasets_storage/manifest.json
       - name: Confirmar que o cache contém exatamente o corpus vinculado ao ciclo
+        id: verify-corpus
         if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
         run: |
           ACTUAL=$(sha256sum datasets_storage/manifest.json | cut -d" " -f1)
@@ -275,6 +276,7 @@ jobs:
           print(json.dumps({'checkpoint': recovered['path'], 'step': step, 'target': target, 'remaining_steps': remaining}))
           PY
       - name: Executar ou concluir sessão incremental recuperada
+        id: training-session
         if: steps.tick.outputs.train == 'true'
         run: |
           set -euo pipefail
@@ -332,6 +334,7 @@ jobs:
             --state state/state.json \
             --report reports/language-quality-diagnostic.json
       - name: Empacotar estado e checkpoints persistentes
+        id: pack-state
         if: always() && steps.mode.outputs.skip != 'true' && hashFiles('state/state.json') != ''
         run: |
           set -euo pipefail
@@ -377,7 +380,9 @@ jobs:
           FINAL_EVAL: ${{ steps.tick.outputs.final_eval }}
           CACHE_OUTCOME: ${{ steps.corpus-cache.outcome }}
           RECOVERY_OUTCOME: ${{ steps.recovery.outcome }}
-          TRAIN_OUTCOME: ${{ steps.recovery.outcome == 'success' && steps.recovery.outcome || '' }}
+          CORPUS_VERIFY_OUTCOME: ${{ steps.verify-corpus.outcome }}
+          TRAIN_OUTCOME: ${{ steps.training-session.outcome }}
+          PACK_OUTCOME: ${{ steps.pack-state.outcome }}
           FINAL_EVAL_OUTCOME: ${{ steps.final-eval.outcome }}
         run: |
           set -euo pipefail
@@ -396,7 +401,7 @@ jobs:
                   if checks[key] != "success":
                       raise SystemExit(f"AUDITORIA FALHOU: {key} outcome={checks[key]}")
           if os.environ.get("TRAIN") == "true":
-              for key in ("CACHE_OUTCOME", "RECOVERY_OUTCOME", "TRAIN_OUTCOME"):
+              for key in ("CACHE_OUTCOME", "CORPUS_VERIFY_OUTCOME", "RECOVERY_OUTCOME", "TRAIN_OUTCOME", "PACK_OUTCOME"):
                   if os.environ.get(key) != "success":
                       raise SystemExit(f"AUDITORIA FALHOU: {key} outcome={os.environ.get(key)}")
           if os.environ.get("FINAL_EVAL") == "true":
