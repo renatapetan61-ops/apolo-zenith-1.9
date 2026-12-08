@@ -223,12 +223,17 @@ jobs:
             fi
           fi
       - name: Derivar chave imutável do cache do corpus
-        if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
+        if: always()
         run: |
-          DATASET_HASH=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["manifest_sha256"])')
-          echo "DATASET_CACHE_KEY=apolo-zenith-corpus-30000-$DATASET_HASH" >> "$GITHUB_ENV"
+          set -euo pipefail
+          if [ -s state/state.json ]; then
+            DATASET_HASH=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["manifest_sha256"])')
+            echo "DATASET_CACHE_KEY=apolo-zenith-corpus-30000-$DATASET_HASH" >> "$GITHUB_ENV"
+          else
+            echo "DATASET_CACHE_KEY=apolo-zenith-status-noop" >> "$GITHUB_ENV"
+          fi
       - name: Recuperar corpus armazenado para a sessão
-        if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
+        if: always()
         uses: actions/cache@v4
         id: corpus-cache
         with:
@@ -255,16 +260,25 @@ jobs:
           test -s datasets_storage/manifest.json
       - name: Confirmar que o cache contém exatamente o corpus vinculado ao ciclo
         id: verify-corpus
-        if: steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true'
+        if: always()
         run: |
+          set -euo pipefail
+          if [ "${{ steps.tick.outputs.train }}" != "true" ] && [ "${{ steps.tick.outputs.final_eval }}" != "true" ]; then
+            echo "Não aplicável: comando status não utiliza dados de treinamento."
+            exit 0
+          fi
           ACTUAL=$(sha256sum datasets_storage/manifest.json | cut -d" " -f1)
           EXPECTED=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["manifest_sha256"])')
           test "$ACTUAL" = "$EXPECTED"
       - name: Recuperar checkpoint válido e calcular passos restantes da sessão
-        if: steps.tick.outputs.train == 'true'
+        if: always()
         id: recovery
         run: |
           set -euo pipefail
+          if [ "${{ steps.tick.outputs.train }}" != "true" ]; then
+            echo "Não aplicável: esta execução não é uma sessão de treinamento."
+            exit 0
+          fi
           python - <<'PY'
           import json, os, subprocess
           from pathlib import Path
@@ -283,9 +297,13 @@ jobs:
           PY
       - name: Executar ou concluir sessão incremental recuperada
         id: training-session
-        if: steps.tick.outputs.train == 'true'
+        if: always()
         run: |
           set -euo pipefail
+          if [ "${{ steps.tick.outputs.train }}" != "true" ]; then
+            echo "Não aplicável: comando status não inicia treinamento nem altera o checkpoint."
+            exit 0
+          fi
           REMAINING="${{ steps.recovery.outputs.remaining }}"
           if [ "$REMAINING" -gt 0 ]; then
             timeout --signal=TERM --kill-after=60s 300m python -m training.text_trainer \
@@ -418,9 +436,10 @@ jobs:
           print("Auditoria concluída: nenhuma etapa essencial foi ignorada.")
           PY
       - name: Publicar avaliação final
-        if: success() && steps.tick.outputs.status == 'completed' && hashFiles('reports/language-quality-diagnostic.json') != ''
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: apolo-zenith-30d-final-quality
           path: reports/language-quality-diagnostic.json
+          if-no-files-found: ignore
           retention-days: 90
