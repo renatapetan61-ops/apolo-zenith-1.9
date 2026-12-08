@@ -99,9 +99,10 @@ jobs:
             echo "start=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Localizar preflight aprovado e release do corpus 30k
-        if: steps.mode.outputs.start == 'true'
+        if: always()
         run: |
           set -euo pipefail
+          if [ "${{ steps.mode.outputs.start }}" != "true" ]; then echo "Não necessário: ciclo já iniciado."; exit 0; fi
           EXPECTED_SOURCE_SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
           latest_run() {
             gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/$1/runs?branch=main&status=success&per_page=50" \
@@ -140,9 +141,10 @@ jobs:
           echo "PREFLIGHT_REPORT=artifacts/preflight/preflight-validation.json" >> "$GITHUB_ENV"
           echo "CORPUS_AUDIT=artifacts/corpus/corpus-audit.json" >> "$GITHUB_ENV"
       - name: Baixar checkpoint textual de referência preservado
-        if: steps.mode.outputs.start == 'true'
+        if: always()
         run: |
           set -euo pipefail
+          if [ "${{ steps.mode.outputs.start }}" != "true" ]; then echo "Não necessário: checkpoint já preservado."; exit 0; fi
           ART_ID=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$BASELINE_TEXT_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"$BASELINE_TEXT_ARTIFACT\" and .expired==false) | .id" | head -n1)
           test -n "$ART_ID"
           gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ART_ID/zip" > baseline-text.zip
@@ -157,9 +159,10 @@ jobs:
           if [ -d "$SOURCE/best" ]; then cp -a "$SOURCE/best" checkpoints/30d/checkpoints/best; fi
           cp -a artifacts/baseline-text/checkpoints/reference-text-baseline checkpoints/30d/reference-text-baseline
       - name: Preservar checkpoint de código para a avaliação do dia 30
-        if: steps.mode.outputs.start == 'true'
+        if: always()
         run: |
           set -euo pipefail
+          if [ "${{ steps.mode.outputs.start }}" != "true" ]; then echo "Não necessário: baseline já preservado."; exit 0; fi
           ART_ID=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$CODE_BASELINE_RUN_ID/artifacts?per_page=100" --jq ".artifacts[] | select(.name==\"$CODE_BASELINE_ARTIFACT\" and .expired==false) | .id" | head -n1)
           test -n "$ART_ID"
           gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/$ART_ID/zip" > baseline-code.zip
@@ -175,8 +178,9 @@ jobs:
           fi
           gh release upload apolo-zenith-30d-baseline code-baseline.tar.gz --clobber
       - name: Iniciar relógio somente com os pré-requisitos aprovados
-        if: steps.mode.outputs.start == 'true'
+        if: always()
         run: |
+          if [ "${{ steps.mode.outputs.start }}" != "true" ]; then echo "Não necessário: relógio já iniciado."; exit 0; fi
           python -m scripts.zenith_30d_cycle start \
             --state state/state.json \
             --preflight "$PREFLIGHT_REPORT" \
@@ -231,9 +235,11 @@ jobs:
           path: datasets_storage
           key: ${{ env.DATASET_CACHE_KEY }}
       - name: Baixar corpus imutável se o cache não estiver disponível
-        if: (steps.tick.outputs.train == 'true' || steps.tick.outputs.final_eval == 'true') && steps.corpus-cache.outputs.cache-hit != 'true'
+        if: always()
         run: |
           set -euo pipefail
+          if [ "${{ steps.tick.outputs.train }}" != "true" ] && [ "${{ steps.tick.outputs.final_eval }}" != "true" ]; then echo "Não necessário: nenhuma execução usa o corpus nesta rodada."; exit 0; fi
+          if [ "${{ steps.corpus-cache.outputs.cache-hit }}" = "true" ]; then echo "Download dispensado: cache do corpus validado e disponível."; exit 0; fi
           RELEASE_TAG=$(python -c 'import json; print(json.load(open("state/state.json"))["corpus"]["release_tag"])')
           mkdir -p artifacts/corpus
           # A etapa de pré-requisitos já baixa e extrai este mesmo arquivo.
@@ -307,9 +313,10 @@ jobs:
             --evaluation checkpoints/30d/resumo_treino.json
       - name: Avaliação independente ao completar os 20 dias
         id: final-eval
-        if: steps.tick.outputs.final_eval == 'true'
+        if: always()
         continue-on-error: true
         run: |
+          if [ "${{ steps.tick.outputs.final_eval }}" != "true" ]; then echo "Ainda não chegou ao fim dos 20 dias; avaliação final não é aplicável."; exit 0; fi
           mkdir -p reports
           set -euo pipefail
           mkdir -p artifacts/code
@@ -328,8 +335,9 @@ jobs:
             --human-review-passed false \
             --output reports/language-quality-diagnostic.json
       - name: Registrar conclusão da avaliação independente
-        if: steps.final-eval.outcome == 'success' && hashFiles('reports/language-quality-diagnostic.json') != ''
+        if: always()
         run: |
+          if [ "${{ steps.final-eval.outcome }}" != "success" ] || [ ! -s reports/language-quality-diagnostic.json ]; then echo "Registro não aplicável: avaliação não produziu relatório nesta rodada."; exit 0; fi
           python -m scripts.zenith_30d_cycle mark-evaluated \
             --state state/state.json \
             --report reports/language-quality-diagnostic.json
