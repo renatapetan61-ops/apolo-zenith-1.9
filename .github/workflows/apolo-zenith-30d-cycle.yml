@@ -58,18 +58,34 @@ jobs:
           python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
           python -m pip install -r requirements.txt
           python -m pip install pytest
-      - name: Recuperar tag do último estado persistido
+      - name: Recuperar último estado persistido
         id: old-state
         run: |
           set -euo pipefail
           TAG=$(gh api "/repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.tag_name | startswith("apolo-zenith-30d-state-")) | select(any(.assets[]?; .name=="cycle-state.tar.gz")) | .tag_name' | head -n1 || true)
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          # Preferir o artifact do workflow mais recente, inclusive se a execução
+          # anterior falhou depois de treinar e antes de publicar uma Release.
+          for RUN_ID in $(gh api "/repos/$GITHUB_REPOSITORY/actions/workflows/423229667/runs?per_page=50" --jq '.workflow_runs[].id'); do
+            [ "$RUN_ID" = "$GITHUB_RUN_ID" ] && continue
+            ART_ID=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/artifacts?per_page=100" --jq '.artifacts[] | select(.name | startswith("apolo-zenith-cycle-state-")) | select(.expired==false) | .id' | head -n1 || true)
+            if [ -n "$ART_ID" ]; then
+              echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
+              echo "artifact_id=$ART_ID" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
       - name: Restaurar estado anterior do ciclo
-        if: steps.old-state.outputs.tag != ''
+        if: steps.old-state.outputs.artifact_id != '' || steps.old-state.outputs.tag != ''
         run: |
           set -euo pipefail
           mkdir -p restored-state
-          gh release download "${{ steps.old-state.outputs.tag }}" --pattern cycle-state.tar.gz --dir restored-state
+          if [ -n "${{ steps.old-state.outputs.artifact_id }}" ]; then
+            gh api "/repos/$GITHUB_REPOSITORY/actions/artifacts/${{ steps.old-state.outputs.artifact_id }}/zip" > restored-state/state-artifact.zip
+            unzip -q restored-state/state-artifact.zip -d restored-state
+          else
+            gh release download "${{ steps.old-state.outputs.tag }}" --pattern cycle-state.tar.gz --dir restored-state
+          fi
           test -s restored-state/cycle-state.tar.gz
           tar -xzf restored-state/cycle-state.tar.gz
       - name: Validar comando e estado existente
@@ -377,20 +393,15 @@ jobs:
             echo "Estado/checkpoint excede 150 MB; não substituir o estado anterior."
             exit 1
           fi
-      - name: Publicar novo estado persistente como release versionado
+      - name: Publicar estado e checkpoints como artifact recuperável
         id: publish-state
         if: always() && steps.mode.outputs.skip != 'true' && hashFiles('cycle-state.tar.gz') != ''
-        env:
-          STATE_TAG: apolo-zenith-30d-state-${{ github.run_id }}-${{ github.run_attempt }}
-        run: |
-          set -euo pipefail
-          if ! gh release view "$STATE_TAG" >/dev/null 2>&1; then
-            gh release create "$STATE_TAG" \
-              --title "APOLO ZENITH 1.9 — estado persistente do ciclo de 20 dias" \
-              --notes "Checkpoint e estado serializado do ciclo. Run: $GITHUB_RUN_ID; tentativa: $GITHUB_RUN_ATTEMPT."
-          fi
-          gh release upload "$STATE_TAG" cycle-state.tar.gz --clobber
-          echo "tag=$STATE_TAG" >> "$GITHUB_OUTPUT"
+        uses: actions/upload-artifact@v4
+        with:
+          name: apolo-zenith-cycle-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: cycle-state.tar.gz
+          if-no-files-found: error
+          retention-days: 90
       - name: Remover release de estado anterior após publicar o novo
         if: success() && steps.mode.outputs.skip != 'true' && steps.publish-state.outputs.tag != '' && steps.old-state.outputs.tag != '' && steps.old-state.outputs.tag != steps.publish-state.outputs.tag
         run: |
