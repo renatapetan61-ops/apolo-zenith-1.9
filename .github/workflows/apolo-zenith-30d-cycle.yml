@@ -403,9 +403,19 @@ jobs:
           if-no-files-found: error
           retention-days: 90
       - name: Remover release de estado anterior após publicar o novo
-        if: success() && steps.mode.outputs.skip != 'true' && steps.publish-state.outputs.tag != '' && steps.old-state.outputs.tag != '' && steps.old-state.outputs.tag != steps.publish-state.outputs.tag
+        if: always() && steps.mode.outputs.skip != 'true' && steps.publish-state.outcome == 'success'
         run: |
-          gh release delete "${{ steps.old-state.outputs.tag }}" --cleanup-tag --yes
+          set -euo pipefail
+          OLD_TAG="${{ steps.old-state.outputs.tag }}"
+          NEW_TAG="apolo-zenith-30d-state-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          if [ -z "$OLD_TAG" ]; then
+            echo "Nenhuma Release anterior para remover: o estado anterior foi recuperado de um artifact."
+          elif [ "$OLD_TAG" = "$NEW_TAG" ]; then
+            echo "A Release anterior e a nova são iguais; remoção dispensada."
+          else
+            gh release delete "$OLD_TAG" --cleanup-tag --yes
+            echo "Release anterior $OLD_TAG removida após persistência confirmada em artifact."
+          fi
       - name: Auditoria obrigatória — impedir sucesso com etapa essencial ignorada
         if: always()
         env:
