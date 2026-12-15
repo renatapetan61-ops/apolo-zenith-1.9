@@ -1,6 +1,7 @@
 name: APOLO ZENITH 1.9 — ciclo incremental de treinamento de 20 dias
 
 on:
+# Manual continuation uses the same guarded incremental path and resumes the persisted checkpoint; it does not reset the cycle.
   push:
     branches: [main]
     paths:
