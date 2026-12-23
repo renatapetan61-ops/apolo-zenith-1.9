@@ -1,0 +1,51 @@
+name: APOLO ZENITH — coleta educacional de 100 milhões de arquivos
+
+on:
+  workflow_dispatch:
+    inputs:
+      batch_files:
+        description: "Arquivos por execução (1 a 10.000)"
+        required: true
+        default: "1000"
+        type: string
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apolo-zenith-education-harvest
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      PYTHONUNBUFFERED: "1"
+      EDU_TARGET_FILES: "100000000"
+      EDU_BATCH_FILES: ${{ github.event.inputs.batch_files || '1000' }}
+      EDU_S3_BUCKET: ${{ secrets.EDU_S3_BUCKET }}
+      EDU_S3_ENDPOINT: ${{ vars.EDU_S3_ENDPOINT }}
+      EDU_S3_REGION: ${{ vars.EDU_S3_REGION || 'us-east-1' }}
+      EDU_S3_ACCESS_KEY_ID: ${{ secrets.EDU_S3_ACCESS_KEY_ID }}
+      EDU_S3_SECRET_ACCESS_KEY: ${{ secrets.EDU_S3_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependências
+        run: python -m pip install --upgrade pip requests boto3
+      - name: Validar armazenamento e lote
+        run: |
+          set -euo pipefail
+          test -n "$EDU_S3_BUCKET" || { echo "::error::Configure EDU_S3_BUCKET."; exit 1; }
+          test -n "$EDU_S3_ACCESS_KEY_ID" || { echo "::error::Configure EDU_S3_ACCESS_KEY_ID."; exit 1; }
+          test -n "$EDU_S3_SECRET_ACCESS_KEY" || { echo "::error::Configure EDU_S3_SECRET_ACCESS_KEY."; exit 1; }
+          python -c 'import os; n=int(os.environ["EDU_BATCH_FILES"]); assert 1 <= n <= 10000'
+      - name: Confirmar 360 materiais
+        run: python -c 'import json; d=json.load(open("data/education/materials-360.json")); assert len(d["subjects"]) == 360; print("360 tópicos confirmados")'
+      - name: Coletar lote e salvar checkpoint no bucket
+        run: python -m scripts.education_harvester
