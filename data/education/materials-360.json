@@ -1,0 +1,2173 @@
+{
+  "version": 1,
+  "target_files": 100000000,
+  "subject_count": 360,
+  "levels": [
+    "Ensino Fundamental",
+    "Ensino Médio",
+    "Ensino Técnico",
+    "Ensino Superior"
+  ],
+  "subjects": [
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Introdução e fundamentos",
+      "query": "Matemática Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Conceitos essenciais",
+      "query": "Matemática Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Vocabulário e definições",
+      "query": "Matemática Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Leitura e interpretação",
+      "query": "Matemática Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Exercícios resolvidos",
+      "query": "Matemática Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Exercícios de fixação",
+      "query": "Matemática Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Problemas contextualizados",
+      "query": "Matemática Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Atividades práticas",
+      "query": "Matemática Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Experimentos e observações",
+      "query": "Matemática Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Projetos interdisciplinares",
+      "query": "Matemática Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — História e evolução",
+      "query": "Matemática História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Teorias fundamentais",
+      "query": "Matemática Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Métodos e procedimentos",
+      "query": "Matemática Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Representações e modelos",
+      "query": "Matemática Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Aplicações cotidianas",
+      "query": "Matemática Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Aplicações profissionais",
+      "query": "Matemática Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Análise crítica",
+      "query": "Matemática Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Comparação de conceitos",
+      "query": "Matemática Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Estudos de caso",
+      "query": "Matemática Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Resolução de problemas",
+      "query": "Matemática Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Revisão e síntese",
+      "query": "Matemática Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Avaliação diagnóstica",
+      "query": "Matemática Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Questões de múltipla escolha",
+      "query": "Matemática Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Questões discursivas",
+      "query": "Matemática Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Material para Ensino Fundamental",
+      "query": "Matemática Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Material para Ensino Médio",
+      "query": "Matemática Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Material para Ensino Técnico",
+      "query": "Matemática Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Material para graduação",
+      "query": "Matemática Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Material para pós-graduação",
+      "query": "Matemática Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Matemática",
+      "topic": "Matemática — Pesquisa e aprofundamento",
+      "query": "Matemática Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Introdução e fundamentos",
+      "query": "Ciências Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Conceitos essenciais",
+      "query": "Ciências Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Vocabulário e definições",
+      "query": "Ciências Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Leitura e interpretação",
+      "query": "Ciências Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Exercícios resolvidos",
+      "query": "Ciências Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Exercícios de fixação",
+      "query": "Ciências Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Problemas contextualizados",
+      "query": "Ciências Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Atividades práticas",
+      "query": "Ciências Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Experimentos e observações",
+      "query": "Ciências Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Projetos interdisciplinares",
+      "query": "Ciências Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — História e evolução",
+      "query": "Ciências História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Teorias fundamentais",
+      "query": "Ciências Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Métodos e procedimentos",
+      "query": "Ciências Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Representações e modelos",
+      "query": "Ciências Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Aplicações cotidianas",
+      "query": "Ciências Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Aplicações profissionais",
+      "query": "Ciências Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Análise crítica",
+      "query": "Ciências Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Comparação de conceitos",
+      "query": "Ciências Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Estudos de caso",
+      "query": "Ciências Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Resolução de problemas",
+      "query": "Ciências Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Revisão e síntese",
+      "query": "Ciências Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Avaliação diagnóstica",
+      "query": "Ciências Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Questões de múltipla escolha",
+      "query": "Ciências Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Questões discursivas",
+      "query": "Ciências Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Material para Ensino Fundamental",
+      "query": "Ciências Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Material para Ensino Médio",
+      "query": "Ciências Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Material para Ensino Técnico",
+      "query": "Ciências Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Material para graduação",
+      "query": "Ciências Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Material para pós-graduação",
+      "query": "Ciências Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Ciências",
+      "topic": "Ciências — Pesquisa e aprofundamento",
+      "query": "Ciências Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Introdução e fundamentos",
+      "query": "Biologia Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Conceitos essenciais",
+      "query": "Biologia Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Vocabulário e definições",
+      "query": "Biologia Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Leitura e interpretação",
+      "query": "Biologia Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Exercícios resolvidos",
+      "query": "Biologia Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Exercícios de fixação",
+      "query": "Biologia Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Problemas contextualizados",
+      "query": "Biologia Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Atividades práticas",
+      "query": "Biologia Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Experimentos e observações",
+      "query": "Biologia Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Projetos interdisciplinares",
+      "query": "Biologia Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — História e evolução",
+      "query": "Biologia História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Teorias fundamentais",
+      "query": "Biologia Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Métodos e procedimentos",
+      "query": "Biologia Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Representações e modelos",
+      "query": "Biologia Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Aplicações cotidianas",
+      "query": "Biologia Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Aplicações profissionais",
+      "query": "Biologia Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Análise crítica",
+      "query": "Biologia Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Comparação de conceitos",
+      "query": "Biologia Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Estudos de caso",
+      "query": "Biologia Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Resolução de problemas",
+      "query": "Biologia Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Revisão e síntese",
+      "query": "Biologia Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Avaliação diagnóstica",
+      "query": "Biologia Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Questões de múltipla escolha",
+      "query": "Biologia Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Questões discursivas",
+      "query": "Biologia Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Material para Ensino Fundamental",
+      "query": "Biologia Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Material para Ensino Médio",
+      "query": "Biologia Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Material para Ensino Técnico",
+      "query": "Biologia Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Material para graduação",
+      "query": "Biologia Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Material para pós-graduação",
+      "query": "Biologia Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Biologia",
+      "topic": "Biologia — Pesquisa e aprofundamento",
+      "query": "Biologia Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Introdução e fundamentos",
+      "query": "Química Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Conceitos essenciais",
+      "query": "Química Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Vocabulário e definições",
+      "query": "Química Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Leitura e interpretação",
+      "query": "Química Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Exercícios resolvidos",
+      "query": "Química Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Exercícios de fixação",
+      "query": "Química Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Problemas contextualizados",
+      "query": "Química Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Atividades práticas",
+      "query": "Química Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Experimentos e observações",
+      "query": "Química Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Projetos interdisciplinares",
+      "query": "Química Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — História e evolução",
+      "query": "Química História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Teorias fundamentais",
+      "query": "Química Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Métodos e procedimentos",
+      "query": "Química Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Representações e modelos",
+      "query": "Química Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Aplicações cotidianas",
+      "query": "Química Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Aplicações profissionais",
+      "query": "Química Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Análise crítica",
+      "query": "Química Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Comparação de conceitos",
+      "query": "Química Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Estudos de caso",
+      "query": "Química Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Resolução de problemas",
+      "query": "Química Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Revisão e síntese",
+      "query": "Química Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Avaliação diagnóstica",
+      "query": "Química Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Questões de múltipla escolha",
+      "query": "Química Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Questões discursivas",
+      "query": "Química Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Material para Ensino Fundamental",
+      "query": "Química Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Material para Ensino Médio",
+      "query": "Química Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Material para Ensino Técnico",
+      "query": "Química Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Material para graduação",
+      "query": "Química Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Material para pós-graduação",
+      "query": "Química Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Química",
+      "topic": "Química — Pesquisa e aprofundamento",
+      "query": "Química Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Introdução e fundamentos",
+      "query": "Física Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Conceitos essenciais",
+      "query": "Física Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Vocabulário e definições",
+      "query": "Física Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Leitura e interpretação",
+      "query": "Física Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Exercícios resolvidos",
+      "query": "Física Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Exercícios de fixação",
+      "query": "Física Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Problemas contextualizados",
+      "query": "Física Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Atividades práticas",
+      "query": "Física Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Experimentos e observações",
+      "query": "Física Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Projetos interdisciplinares",
+      "query": "Física Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — História e evolução",
+      "query": "Física História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Teorias fundamentais",
+      "query": "Física Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Métodos e procedimentos",
+      "query": "Física Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Representações e modelos",
+      "query": "Física Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Aplicações cotidianas",
+      "query": "Física Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Aplicações profissionais",
+      "query": "Física Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Análise crítica",
+      "query": "Física Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Comparação de conceitos",
+      "query": "Física Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Estudos de caso",
+      "query": "Física Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Resolução de problemas",
+      "query": "Física Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Revisão e síntese",
+      "query": "Física Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Avaliação diagnóstica",
+      "query": "Física Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Questões de múltipla escolha",
+      "query": "Física Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Questões discursivas",
+      "query": "Física Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Material para Ensino Fundamental",
+      "query": "Física Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Material para Ensino Médio",
+      "query": "Física Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Material para Ensino Técnico",
+      "query": "Física Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Material para graduação",
+      "query": "Física Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Material para pós-graduação",
+      "query": "Física Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Física",
+      "topic": "Física — Pesquisa e aprofundamento",
+      "query": "Física Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Introdução e fundamentos",
+      "query": "Português e Literatura Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Conceitos essenciais",
+      "query": "Português e Literatura Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Vocabulário e definições",
+      "query": "Português e Literatura Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Leitura e interpretação",
+      "query": "Português e Literatura Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Exercícios resolvidos",
+      "query": "Português e Literatura Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Exercícios de fixação",
+      "query": "Português e Literatura Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Problemas contextualizados",
+      "query": "Português e Literatura Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Atividades práticas",
+      "query": "Português e Literatura Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Experimentos e observações",
+      "query": "Português e Literatura Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Projetos interdisciplinares",
+      "query": "Português e Literatura Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — História e evolução",
+      "query": "Português e Literatura História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Teorias fundamentais",
+      "query": "Português e Literatura Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Métodos e procedimentos",
+      "query": "Português e Literatura Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Representações e modelos",
+      "query": "Português e Literatura Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Aplicações cotidianas",
+      "query": "Português e Literatura Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Aplicações profissionais",
+      "query": "Português e Literatura Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Análise crítica",
+      "query": "Português e Literatura Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Comparação de conceitos",
+      "query": "Português e Literatura Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Estudos de caso",
+      "query": "Português e Literatura Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Resolução de problemas",
+      "query": "Português e Literatura Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Revisão e síntese",
+      "query": "Português e Literatura Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Avaliação diagnóstica",
+      "query": "Português e Literatura Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Questões de múltipla escolha",
+      "query": "Português e Literatura Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Questões discursivas",
+      "query": "Português e Literatura Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Material para Ensino Fundamental",
+      "query": "Português e Literatura Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Material para Ensino Médio",
+      "query": "Português e Literatura Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Material para Ensino Técnico",
+      "query": "Português e Literatura Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Material para graduação",
+      "query": "Português e Literatura Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Material para pós-graduação",
+      "query": "Português e Literatura Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Português e Literatura",
+      "topic": "Português e Literatura — Pesquisa e aprofundamento",
+      "query": "Português e Literatura Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Introdução e fundamentos",
+      "query": "Inglês e Línguas Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Conceitos essenciais",
+      "query": "Inglês e Línguas Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Vocabulário e definições",
+      "query": "Inglês e Línguas Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Leitura e interpretação",
+      "query": "Inglês e Línguas Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Exercícios resolvidos",
+      "query": "Inglês e Línguas Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Exercícios de fixação",
+      "query": "Inglês e Línguas Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Problemas contextualizados",
+      "query": "Inglês e Línguas Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Atividades práticas",
+      "query": "Inglês e Línguas Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Experimentos e observações",
+      "query": "Inglês e Línguas Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Projetos interdisciplinares",
+      "query": "Inglês e Línguas Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — História e evolução",
+      "query": "Inglês e Línguas História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Teorias fundamentais",
+      "query": "Inglês e Línguas Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Métodos e procedimentos",
+      "query": "Inglês e Línguas Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Representações e modelos",
+      "query": "Inglês e Línguas Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Aplicações cotidianas",
+      "query": "Inglês e Línguas Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Aplicações profissionais",
+      "query": "Inglês e Línguas Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Análise crítica",
+      "query": "Inglês e Línguas Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Comparação de conceitos",
+      "query": "Inglês e Línguas Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Estudos de caso",
+      "query": "Inglês e Línguas Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Resolução de problemas",
+      "query": "Inglês e Línguas Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Revisão e síntese",
+      "query": "Inglês e Línguas Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Avaliação diagnóstica",
+      "query": "Inglês e Línguas Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Questões de múltipla escolha",
+      "query": "Inglês e Línguas Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Questões discursivas",
+      "query": "Inglês e Línguas Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Material para Ensino Fundamental",
+      "query": "Inglês e Línguas Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Material para Ensino Médio",
+      "query": "Inglês e Línguas Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Material para Ensino Técnico",
+      "query": "Inglês e Línguas Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Material para graduação",
+      "query": "Inglês e Línguas Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Material para pós-graduação",
+      "query": "Inglês e Línguas Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Inglês e Línguas",
+      "topic": "Inglês e Línguas — Pesquisa e aprofundamento",
+      "query": "Inglês e Línguas Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Introdução e fundamentos",
+      "query": "História Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Conceitos essenciais",
+      "query": "História Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Vocabulário e definições",
+      "query": "História Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Leitura e interpretação",
+      "query": "História Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Exercícios resolvidos",
+      "query": "História Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Exercícios de fixação",
+      "query": "História Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Problemas contextualizados",
+      "query": "História Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Atividades práticas",
+      "query": "História Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Experimentos e observações",
+      "query": "História Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Projetos interdisciplinares",
+      "query": "História Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — História e evolução",
+      "query": "História História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Teorias fundamentais",
+      "query": "História Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Métodos e procedimentos",
+      "query": "História Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Representações e modelos",
+      "query": "História Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Aplicações cotidianas",
+      "query": "História Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Aplicações profissionais",
+      "query": "História Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Análise crítica",
+      "query": "História Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Comparação de conceitos",
+      "query": "História Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Estudos de caso",
+      "query": "História Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Resolução de problemas",
+      "query": "História Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Revisão e síntese",
+      "query": "História Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Avaliação diagnóstica",
+      "query": "História Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Questões de múltipla escolha",
+      "query": "História Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Questões discursivas",
+      "query": "História Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Material para Ensino Fundamental",
+      "query": "História Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Material para Ensino Médio",
+      "query": "História Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "História",
+      "topic": "História — Material para Ensino Técnico",
+      "query": "História Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "História",
+      "topic": "História — Material para graduação",
+      "query": "História Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "História",
+      "topic": "História — Material para pós-graduação",
+      "query": "História Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "História",
+      "topic": "História — Pesquisa e aprofundamento",
+      "query": "História Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Introdução e fundamentos",
+      "query": "Geografia Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Conceitos essenciais",
+      "query": "Geografia Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Vocabulário e definições",
+      "query": "Geografia Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Leitura e interpretação",
+      "query": "Geografia Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Exercícios resolvidos",
+      "query": "Geografia Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Exercícios de fixação",
+      "query": "Geografia Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Problemas contextualizados",
+      "query": "Geografia Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Atividades práticas",
+      "query": "Geografia Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Experimentos e observações",
+      "query": "Geografia Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Projetos interdisciplinares",
+      "query": "Geografia Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — História e evolução",
+      "query": "Geografia História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Teorias fundamentais",
+      "query": "Geografia Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Métodos e procedimentos",
+      "query": "Geografia Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Representações e modelos",
+      "query": "Geografia Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Aplicações cotidianas",
+      "query": "Geografia Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Aplicações profissionais",
+      "query": "Geografia Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Análise crítica",
+      "query": "Geografia Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Comparação de conceitos",
+      "query": "Geografia Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Estudos de caso",
+      "query": "Geografia Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Resolução de problemas",
+      "query": "Geografia Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Revisão e síntese",
+      "query": "Geografia Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Avaliação diagnóstica",
+      "query": "Geografia Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Questões de múltipla escolha",
+      "query": "Geografia Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Questões discursivas",
+      "query": "Geografia Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Material para Ensino Fundamental",
+      "query": "Geografia Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Material para Ensino Médio",
+      "query": "Geografia Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Material para Ensino Técnico",
+      "query": "Geografia Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Material para graduação",
+      "query": "Geografia Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Material para pós-graduação",
+      "query": "Geografia Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Geografia",
+      "topic": "Geografia — Pesquisa e aprofundamento",
+      "query": "Geografia Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Introdução e fundamentos",
+      "query": "Filosofia e Sociologia Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Conceitos essenciais",
+      "query": "Filosofia e Sociologia Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Vocabulário e definições",
+      "query": "Filosofia e Sociologia Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Leitura e interpretação",
+      "query": "Filosofia e Sociologia Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Exercícios resolvidos",
+      "query": "Filosofia e Sociologia Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Exercícios de fixação",
+      "query": "Filosofia e Sociologia Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Problemas contextualizados",
+      "query": "Filosofia e Sociologia Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Atividades práticas",
+      "query": "Filosofia e Sociologia Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Experimentos e observações",
+      "query": "Filosofia e Sociologia Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Projetos interdisciplinares",
+      "query": "Filosofia e Sociologia Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — História e evolução",
+      "query": "Filosofia e Sociologia História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Teorias fundamentais",
+      "query": "Filosofia e Sociologia Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Métodos e procedimentos",
+      "query": "Filosofia e Sociologia Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Representações e modelos",
+      "query": "Filosofia e Sociologia Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Aplicações cotidianas",
+      "query": "Filosofia e Sociologia Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Aplicações profissionais",
+      "query": "Filosofia e Sociologia Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Análise crítica",
+      "query": "Filosofia e Sociologia Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Comparação de conceitos",
+      "query": "Filosofia e Sociologia Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Estudos de caso",
+      "query": "Filosofia e Sociologia Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Resolução de problemas",
+      "query": "Filosofia e Sociologia Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Revisão e síntese",
+      "query": "Filosofia e Sociologia Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Avaliação diagnóstica",
+      "query": "Filosofia e Sociologia Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Questões de múltipla escolha",
+      "query": "Filosofia e Sociologia Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Questões discursivas",
+      "query": "Filosofia e Sociologia Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Material para Ensino Fundamental",
+      "query": "Filosofia e Sociologia Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Material para Ensino Médio",
+      "query": "Filosofia e Sociologia Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Material para Ensino Técnico",
+      "query": "Filosofia e Sociologia Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Material para graduação",
+      "query": "Filosofia e Sociologia Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Material para pós-graduação",
+      "query": "Filosofia e Sociologia Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Filosofia e Sociologia",
+      "topic": "Filosofia e Sociologia — Pesquisa e aprofundamento",
+      "query": "Filosofia e Sociologia Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Introdução e fundamentos",
+      "query": "Computação e Tecnologia Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Conceitos essenciais",
+      "query": "Computação e Tecnologia Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Vocabulário e definições",
+      "query": "Computação e Tecnologia Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Leitura e interpretação",
+      "query": "Computação e Tecnologia Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Exercícios resolvidos",
+      "query": "Computação e Tecnologia Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Exercícios de fixação",
+      "query": "Computação e Tecnologia Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Problemas contextualizados",
+      "query": "Computação e Tecnologia Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Atividades práticas",
+      "query": "Computação e Tecnologia Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Experimentos e observações",
+      "query": "Computação e Tecnologia Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Projetos interdisciplinares",
+      "query": "Computação e Tecnologia Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — História e evolução",
+      "query": "Computação e Tecnologia História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Teorias fundamentais",
+      "query": "Computação e Tecnologia Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Métodos e procedimentos",
+      "query": "Computação e Tecnologia Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Representações e modelos",
+      "query": "Computação e Tecnologia Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Aplicações cotidianas",
+      "query": "Computação e Tecnologia Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Aplicações profissionais",
+      "query": "Computação e Tecnologia Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Análise crítica",
+      "query": "Computação e Tecnologia Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Comparação de conceitos",
+      "query": "Computação e Tecnologia Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Estudos de caso",
+      "query": "Computação e Tecnologia Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Resolução de problemas",
+      "query": "Computação e Tecnologia Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Revisão e síntese",
+      "query": "Computação e Tecnologia Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Avaliação diagnóstica",
+      "query": "Computação e Tecnologia Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Questões de múltipla escolha",
+      "query": "Computação e Tecnologia Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Questões discursivas",
+      "query": "Computação e Tecnologia Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Material para Ensino Fundamental",
+      "query": "Computação e Tecnologia Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Material para Ensino Médio",
+      "query": "Computação e Tecnologia Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Material para Ensino Técnico",
+      "query": "Computação e Tecnologia Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Material para graduação",
+      "query": "Computação e Tecnologia Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Material para pós-graduação",
+      "query": "Computação e Tecnologia Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Computação e Tecnologia",
+      "topic": "Computação e Tecnologia — Pesquisa e aprofundamento",
+      "query": "Computação e Tecnologia Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Introdução e fundamentos",
+      "query": "Artes e Educação Física Introdução e fundamentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Conceitos essenciais",
+      "query": "Artes e Educação Física Conceitos essenciais",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Vocabulário e definições",
+      "query": "Artes e Educação Física Vocabulário e definições",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Leitura e interpretação",
+      "query": "Artes e Educação Física Leitura e interpretação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Exercícios resolvidos",
+      "query": "Artes e Educação Física Exercícios resolvidos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Exercícios de fixação",
+      "query": "Artes e Educação Física Exercícios de fixação",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Problemas contextualizados",
+      "query": "Artes e Educação Física Problemas contextualizados",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Atividades práticas",
+      "query": "Artes e Educação Física Atividades práticas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Experimentos e observações",
+      "query": "Artes e Educação Física Experimentos e observações",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Projetos interdisciplinares",
+      "query": "Artes e Educação Física Projetos interdisciplinares",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — História e evolução",
+      "query": "Artes e Educação Física História e evolução",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Teorias fundamentais",
+      "query": "Artes e Educação Física Teorias fundamentais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Métodos e procedimentos",
+      "query": "Artes e Educação Física Métodos e procedimentos",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Representações e modelos",
+      "query": "Artes e Educação Física Representações e modelos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Aplicações cotidianas",
+      "query": "Artes e Educação Física Aplicações cotidianas",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Aplicações profissionais",
+      "query": "Artes e Educação Física Aplicações profissionais",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Análise crítica",
+      "query": "Artes e Educação Física Análise crítica",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Comparação de conceitos",
+      "query": "Artes e Educação Física Comparação de conceitos",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Estudos de caso",
+      "query": "Artes e Educação Física Estudos de caso",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Resolução de problemas",
+      "query": "Artes e Educação Física Resolução de problemas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Revisão e síntese",
+      "query": "Artes e Educação Física Revisão e síntese",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Avaliação diagnóstica",
+      "query": "Artes e Educação Física Avaliação diagnóstica",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Questões de múltipla escolha",
+      "query": "Artes e Educação Física Questões de múltipla escolha",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Questões discursivas",
+      "query": "Artes e Educação Física Questões discursivas",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Material para Ensino Fundamental",
+      "query": "Artes e Educação Física Material para Ensino Fundamental",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Material para Ensino Médio",
+      "query": "Artes e Educação Física Material para Ensino Médio",
+      "level": "Ensino Médio"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Material para Ensino Técnico",
+      "query": "Artes e Educação Física Material para Ensino Técnico",
+      "level": "Ensino Técnico"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Material para graduação",
+      "query": "Artes e Educação Física Material para graduação",
+      "level": "Ensino Superior"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Material para pós-graduação",
+      "query": "Artes e Educação Física Material para pós-graduação",
+      "level": "Ensino Fundamental"
+    },
+    {
+      "area": "Artes e Educação Física",
+      "topic": "Artes e Educação Física — Pesquisa e aprofundamento",
+      "query": "Artes e Educação Física Pesquisa e aprofundamento",
+      "level": "Ensino Médio"
+    }
+  ]
+}
