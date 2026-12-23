@@ -6,10 +6,10 @@ on:
       batch_files:
         description: "Arquivos por execução (1 a 10.000)"
         required: true
-        default: "1000"
+        default: "10000"
         type: string
   schedule:
-    - cron: "17 3 * * *"
+    - cron: "17 */6 * * *"
 
 permissions:
   contents: read
