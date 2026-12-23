@@ -8,6 +8,11 @@ on:
         required: true
         default: "250"
         type: string
+  push:
+    paths:
+      - ".github/workflows/apolo-zenith-education-100m.yml"
+      - "scripts/education_harvester.py"
+      - "data/education/materials-360.json"
   schedule:
     - cron: "17 */6 * * *"
 
