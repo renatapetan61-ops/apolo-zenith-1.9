@@ -29,6 +29,7 @@ on:
 permissions:
   contents: read
 
+# Continuação solicitada em 24/12/2026: este push inicia a etapa de código; a etapa textual é encadeada após sucesso.
 # Impede duas execuções de treinamento deste projeto ao mesmo tempo.
 concurrency:
   group: apolo-zenith-training
